@@ -4,33 +4,26 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ハザードマップへ移動中...</title>
-    <style>
-        body { font-family: sans-serif; text-align: center; padding-top: 50px; }
-        .loader { border: 8px solid #f3f3f3; border-top: 8px solid #3498db; border-radius: 50%; width: 50px; height: 50px; animation: spin 2s linear infinite; margin: 20px auto; }
-        @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
-    </style>
     <script>
         window.onload = function() {
-            // --- ここを自分のIDに変える ---
-            const myId = "my-unique-signage-2024"; 
+            const myId = "my-unique-signage-2024"; // ここは自分のIDに！
             
-            // 1. クラウド伝言板(dweet.io)に「浸水開始」の合図を送る
-            fetch(`https://dweet.io/dweet/for/${myId}?status=flood`)
-            .then(() => {
-                // 2. 1秒後に本物のハザードマップへ飛ばす
-                setTimeout(() => {
-                    window.location.href = "https://disaportal.gsi.go.jp/";
-                }, 1000);
-            })
-            .catch(err => {
-                console.error("通信エラー:", err);
-                alert("エラーが発生しました。");
-            });
+            // 見えない画像を作って、そのURLにdweet.ioを指定する
+            // これにより、ブラウザの制限を受けずに合図を送れます
+            var img = new Image();
+            img.src = `https://dweet.io/dweet/for/${myId}?status=flood&t=` + new Date().getTime();
+            
+            // 1.5秒待ってからハザードマップへ
+            setTimeout(function() {
+                window.location.href = "https://disaportal.gsi.go.jp/";
+            }, 1500);
         }
     </script>
 </head>
 <body>
-    <div class="loader"></div>
-    <p>ハザードマップを読み込んでいます...<br>サイネージを見てください！</p>
+    <div style="text-align:center; padding-top:50px; font-family:sans-serif;">
+        <p>読み込み中...</p>
+        <p>サイネージに水が上がってきます！</p>
+    </div>
 </body>
 </html>
